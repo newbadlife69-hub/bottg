@@ -4,7 +4,6 @@ from piper import PiperVoice,SynthesisConfig
 import sherpa_onnx as s,numpy as np,soundfile as sf,json,re,difflib,subprocess
 from concurrent.futures import ThreadPoolExecutor
 import os
-from ozyw import ozyw
 L=json.load(open('tekst.json'));
 # kwestie juz nagrane (to samo id i tekst) zostaja bez zmian; NOWE=1 nagrywa wszystko od nowa
 OLD={(i['id'],i['cap']):i for i in json.load(open('timeline.json'))['items']} if os.path.exists('timeline.json') and not os.environ.get('NOWE') else {}
@@ -20,18 +19,18 @@ def trim(x):
 def one(a):
     k,(id,sc,cap,sp,gap)=a;T=sp or cap;best=None;r=R[k%3]
     for i in range(3):
-        x=trim(np.concatenate([c.audio_float_array for c in V.synthesize(T,SynthesisConfig(length_scale=.9,noise_scale=.75,noise_w_scale=.8))]).astype('float32'))
-        x=ozyw(x,st=2.3,zakres=1.55);h=hear(r,x);q=difflib.SequenceMatcher(None,n(h),n(cap)).ratio()
+        x=trim(np.concatenate([c.audio_float_array for c in V.synthesize(T,SynthesisConfig(length_scale=.93,noise_scale=.45,noise_w_scale=.6))]).astype('float32'))
+        h=hear(r,x);q=difflib.SequenceMatcher(None,n(h),n(cap)).ratio()
         if best is None or q>best[0]:best=(q,x,h)
         if q>.98:break
     return best
 TODO=[k for k,l in enumerate(L) if (l[0],l[2]) not in OLD]
 def lane(j):return [(k,one((k,L[k]))) for k in TODO[j::3]]
 with ThreadPoolExecutor(3) as ex:res=dict(sum(ex.map(lane,range(3)),[]))
-# delikatna obrobka: cieplo, obecnosc, kompresja
+# bez efektow: tylko glosnosc i zmiana probkowania (obrobka brudzila glos)
 def master(x):
     sf.write('raw.wav',np.concatenate([x*(.12/np.sqrt((x**2).mean())),np.zeros(2000,'float32')]),22050)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw.wav','-af','highpass=f=70,equalizer=f=170:t=q:w=1:g=1,equalizer=f=3400:t=q:w=1.1:g=3.5,treble=g=2:f=7000,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2','-ar',str(SR),'raw2.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw.wav','-ar',str(SR),'raw2.wav'],check=True)
     return sf.read('raw2.wav',dtype='float32')[0]
 pos=.1;buf=np.zeros(SR*180,'float32');out=[]
 for k,(id,sc,cap,sp,gap) in enumerate(L):
