@@ -33,11 +33,13 @@ for i in tl['items']:
 put(fx,.35,riser(2.1),.3);put(fx,2.45,bell(81),.16);put(fx,2.45,bell(88),.09)
 d=E('c2')-S('c2')+.05;put(fx,S('c2')-.35,riser(d),.34);put(fx,S('c2')-.35+d,bell(81),.16);put(fx,S('c2')-.35+d,bell(88),.1)
 for o in(.5,1.05,1.6):put(fx,S('d1')+o,bell(76),.09)
-put(fx,S('e2')-.05,boom(),.5);put(fx,S('b2')-.05,boom(),.25);put(fx,S('g2')-.1,boom(),.3)
+put(fx,S('b2')-.05,boom(),.25);put(fx,S('g2')-.1,boom(),.3)
 put(fx,S('w1')-.05,boom(),.4)
+d=E('n2')-S('n2');put(fx,S('n2')-.2,riser(d),.3);put(fx,E('n2')-.15,bell(81),.14);put(fx,E('n2')-.15,bell(88),.08)
+for k in range(70):put(fx,S('n2')+.3+k/70*d,noise(.09,1500,6000)*np.exp(-tt(.09)*45),.05,(k*7%11-5)/7)
 for k in range(3):put(fx,S('h2')+.35+k*.3,tick(1700),.12)
 put(fx,S('h2')+2.1,bell(81),.1)
-put(fx,S('i1')+.85,bell(81),.1);put(fx,S('i1')+1.4,bell(88),.07)
+put(fx,S('i1')+.7,bell(81),.1);put(fx,S('i1')+1.7,bell(88),.07)
 v,_=sf.read('voice.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N];v/=np.sqrt((v[np.abs(v)>.01]**2).mean())/.13;m=m[:N];fx=fx[:N]
 env=np.convolve(np.abs(v),np.ones(11025)/11025,'same');duck=(1-.45*np.clip(env/.05,0,1))[:,None];f=np.ones(N);f[-SR:]=np.linspace(1,0,SR)
 m/=np.sqrt((m**2).mean());bg=(m*.042*duck+fx*.42)*f[:,None];x=v[:,None]+bg

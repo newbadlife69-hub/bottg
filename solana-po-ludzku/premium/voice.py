@@ -24,6 +24,7 @@ def one(a):
         if best is None or q>best[0]:best=(q,x,h)
         if q>.98:break
     return best
+for q in os.environ.get('NAGRAJ','').split(','):OLD={k:v for k,v in OLD.items() if k[0]!=q}  # NAGRAJ=g1,w1 wymusza ponowne nagranie
 TODO=[k for k,l in enumerate(L) if (l[0],l[2]) not in OLD]
 def lane(j):return [(k,one((k,L[k]))) for k in TODO[j::3]]
 with ThreadPoolExecutor(3) as ex:res=dict(sum(ex.map(lane,range(3)),[]))

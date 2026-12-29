@@ -10,7 +10,7 @@ Pliki PNG do `screeny/`, kadry w `screeny/kadry.json` (klucze: `pumpfun`, `pnut_
 Bez pliku film pokazuje własną grafikę.
 
 ## Fakty
-- PNUT: szczyt 2,44 $ (listopad 2024), 29.12.2026: 0,011 $, kapitalizacja 11,07 mln $, -99,5% (CoinGecko API)
+- PNUT: szczyt 2,44 $ (listopad 2024, CoinGecko API)
 - 100 $ przy kapitalizacji 100 tys. $ = x24 400 na szczycie: wyliczenie teoretyczne, bez opłat, poślizgu i podatku
 - Poniżej 1% tokenów opuszcza pump.fun: Cointelegraph, DEXTools (2026)
 - „Większość traderów traci": 62,5% traderów pump.fun na stracie (Dune, sześć miesięcy danych)
@@ -19,3 +19,4 @@ Bez pliku film pokazuje własną grafikę.
 ## Logotypy (`grafika/`)
 - Solana: repozytorium solana-foundation/solana-com
 - PNUT: trustwallet/assets, wpis dla adresu tokena 2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump
+- Telegram: simple-icons

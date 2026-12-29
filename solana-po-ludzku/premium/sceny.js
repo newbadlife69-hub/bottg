@@ -9,10 +9,18 @@ function prep(){const r=rnd(42),N=160,a=[];let n=0;for(let i=0;i<=N;i++){n=n*.86
  FULL=u=>u<.16?R1(u/.16):Math.exp(mix(Math.log(ATH),Math.log(NOW),Math.pow((u-.16)/.84,.42))+lin(b,(u-.16)/.84)*.8);
  if(DATA){NOW=DATA.at(-1);FULL=u=>lin(DATA,u)}}
 const ymx=(V,h)=>{let m=0;for(let i=0;i<=80;i++)m=Math.max(m,V(h*i/80));return m*1.22};
-const note=(s,a)=>al(inn(a,1)*.9,()=>tx(s,540,1500,25,MUT,'center',500,0));
+const note=(s,a)=>al(inn(a,1)*.9,()=>tx(s,540,1868,21,MUT,'center',500,0));
+// banknoty: spadaja i ukladaja sie od dolu, az zasypia ekran
+let BIL,PILE;
+function banknot(){const c=document.createElement('canvas');c.width=720;c.height=340;const q=c.getContext('2d');q.scale(2,2);q.shadowColor='#000b';q.shadowBlur=14;q.shadowOffsetY=6;const G=q.createLinearGradient(15,15,345,155);G.addColorStop(0,'#2F7F5B');G.addColorStop(.5,'#1F6146');G.addColorStop(1,'#174B37');q.fillStyle=G;q.beginPath();q.roundRect(15,12,330,142,10);q.fill();q.shadowColor='transparent';
+ q.strokeStyle='#A9E8C8';q.globalAlpha=.55;q.lineWidth=2;q.beginPath();q.roundRect(25,22,310,122,6);q.stroke();q.globalAlpha=.16;for(let i=0;i<9;i++){q.beginPath();q.ellipse(180,83,60+i*11,20+i*5,0,0,7);q.stroke()}
+ q.globalAlpha=1;q.fillStyle='#123D2D';q.beginPath();q.arc(180,83,44,0,7);q.fill();q.strokeStyle='#A9E8C8';q.lineWidth=2.5;q.stroke();q.fillStyle='#D5F7E5';q.textAlign='center';q.textBaseline='middle';q.font=`700 62px ${F}`;q.fillText('$',180,86);q.font=`700 25px ${F}`;for(const[x,y]of[[56,43],[304,43],[56,125],[304,125]])q.fillText('100',x,y);return c}
+function dolary(t0,d){BIL??=banknot();if(!PILE){const r=rnd(77);PILE=[];for(let y=0;y<34;y++)for(let i=0;i<6;i++)PILE.push({x:-20+i*225+(y%2)*100-50+(r()-.5)*90,y:1930-y*60+(r()-.5)*50,a:(r()-.5)*1.1,s:(r()<.5?-1:1)*(2+r()*3),f:.75+r()*.35,w:(r()-.5)*260,o:(y+r()*2.2)/36})}
+ for(const p of PILE){const u=(T-t0-p.o*d)/p.f+1;if(u<=0)continue;const q=Math.min(1,u),e=q*q*(2-q)*.999+.001*q,m=1-q;g.save();g.translate(p.x+p.w*m*Math.sin(q*3),mix(-220-p.y*.05,p.y,Math.pow(q,1.35)));g.rotate(p.a+p.s*m*.8);const fl=Math.cos(m*p.s*2.2);g.scale(1,Math.abs(fl)*.92+.08);g.drawImage(BIL,-180,-85,360,170);g.restore()}}
+function deszcz(t0){BIL??=banknot();const r=rnd(31);for(let i=0;i<26;i++){const x=r()*1080,v=620+r()*420,t=T-t0-r()*1.1,a=r()*6,s=(r()-.5)*4,z=.45+r()*.5;if(t<=0)continue;al(.5*z,()=>{g.save();g.translate(x+40*Math.sin(t*2+a),-120+v*t);g.rotate(a+s*t*.5);g.scale(z,z*(Math.abs(Math.cos(t*3+a))*.9+.1));g.drawImage(BIL,-180,-85,360,170);g.restore()})}}
 const S={
 1(){const a=C.a1,h=mix(.03,1,io(pr(.35,2.1))),v=100*R1(h)/LOW;
- al(.75,()=>chart({V:R1,head:h,x:-10,y:640,w:mix(300,900,io(pr(.35,2.1))),h:600,ymax:ymx(R1,h),col:UP,grid:false,area:.32}));
+ deszcz(1.5);al(.75,()=>chart({V:R1,head:h,x:-10,y:640,w:mix(300,900,io(pr(.35,2.1))),h:600,ymax:ymx(R1,h),col:UP,grid:false,area:.32}));
  tx('Wartość wkładu',540,330,36,MUT,'center',500,0);const s=sp(v)+' $';g.font=`700 170px ${F}`;const z=Math.min(1,940/g.measureText(s).width);at(540,490,z,()=>tx(s,0,0,170,TXT,'center',700,-.035));
  rise(C.a1.s+1.75,()=>moneta(540,700,100));note('Wyliczenie teoretyczne',.3)},
 2(){const a=C.b1,b=C.b2,k=io(pr(b.s-.25,.8));
@@ -28,13 +36,13 @@ const S={
  },
 4(){const a=C.d1;rise(a.s-.1,()=>{tx('Call',540,400,150,TXT,'center',700,-.04);tx('publiczny sygnał kupna tokena',540,470,40,MUT,'center',500,0)});
  const M=[['Nowy token. Wchodzę teraz.',.5],['Adres: 7xKp…pump',1.05],['Będzie ×100, nie śpij',1.6]];M.forEach(([s,d],i)=>rise(a.s+d,()=>{const y=570+i*200;card(110,y,860,164,40);dot(188,y+82,38,'#2b303c');tx('K',188,y+97,42,TXT,'center',600,0);tx('Kanał z sygnałami',252,y+66,30,MUT,'left',500,0);tx(s,252,y+118,44,TXT,'left',600)},70,.9))},
-5(){const a=C.e1,b=C.e2,c=C.e3,has=1,k=io(pr(b.s-.3,.7));
- if(k<1)al(1-k,()=>{if(shot('pnut',a.s-.25,IMGCFG.pnut||{}))return;rise(a.s-.25,()=>{card(90,420,900,620,48);moneta(195,492,45);tx('PNUT dziś',262,506,42,MUT,'left',500,0);tx('0,011 $',150,676,140,TXT,'left',700,-.035);
-  [['Kapitalizacja','11,07 mln $',TXT],['Najwyższa cena','2,44 $',TXT],['Od szczytu','−99,5 %',DN]].forEach(([n,v,c],i)=>rise(a.s+.15+i*.14,()=>{const y=780+i*92;g.fillStyle='#ffffff14';g.fillRect(150,y-58,780,2);tx(n,150,y,38,MUT,'left',500,0);tx(v,930,y,42,c,'right',650,-.01)},20,.6))},60)});
- al(k,()=>{const p=io(pr(has?b.s-.1:a.s,has?1.9:b.e-a.s-.3)),h=mix(.16,1,p),v=FULL(h);
-  chart({V:FULL,head:h,x:60,y:600,w:mix(300,900,p),h:590,ymax:ATH*1.12,col:DN,area:.2});
-  const d=(1-v/ATH)*100,q=io(pr(c.s-.15,.6));al(1-q,()=>{tx('Od szczytu',540,340,36,MUT,'center',500,0);tx((d>99?'ponad 99':'−'+Math.round(d))+' %',540,490,150,DN,'center',700,-.035)});
-  al(q,()=>{tx('100 $ ze szczytu to dziś',540,340,36,MUT,'center',500,0);tx('0,45 $',540,490,170,TXT,'center',700,-.035)})});},
+5(){const a=C.n1,b=C.n2,k=io(pr(b.s-.2,.5));
+ al(1-k,()=>{rise(a.s-.1,()=>{tx('Narracja',540,390,150,TXT,'center',700,-.04);tx('temat, o którym zaraz będą mówić wszyscy',540,462,38,MUT,'center',500,0)});
+  rise(a.s+.35,()=>{const p=mix(.04,1,io(pr(a.s+.5,3))),V=u=>.05+.95/(1+Math.exp(-(u-.62)*13));
+   const c=chart({V,head:p,x:80,y:560,w:900,h:600,ymax:1.2,x1:1,col:UP,grid:false,area:.22});
+   for(const[u,s,col,dx,dy,an]of[[.24,'Tu chcesz być',UP,0,-52,'center'],[.84,'Tu wiedzą już wszyscy',TXT,-40,-44,'right']]){const e=eo(cl((p-u)/.09));if(p>u)al(e,()=>{const X=c.X(u),Y=c.Y(V(u));if(col==UP)glow(X,Y,110,UP,.4+.15*Math.sin(T*4));dot(X,Y,20,BG);dot(X,Y,13,col);tx(s,X+dx,Y+dy,40,col,an,600,0)})}})});
+ if(k>0){dolary(b.s-.15,b.e-b.s+.35);al(k,()=>{const q=g.createLinearGradient(0,150,0,640);q.addColorStop(0,'#08090C00');q.addColorStop(.3,'#08090CE0');q.addColorStop(.7,'#08090CE0');q.addColorStop(1,'#08090C00');g.fillStyle=q;g.fillRect(0,150,1080,490);const r=g.createLinearGradient(0,1200,0,1560);r.addColorStop(0,'#08090C00');r.addColorStop(.3,'#08090CE6');r.addColorStop(.72,'#08090CE6');r.addColorStop(1,'#08090C00');g.fillStyle=r;g.fillRect(0,1200,1080,360);
+  tx('Bądź wcześnie',540,440,130,TXT,'center',700,-.04)})}},
 6(){const a=C.f1;rise(a.s-.1,()=>{tx('mniej niż 1 na 100',540,370,96,TXT,'center',700,-.035);tx('opuszcza platformę startową',540,440,38,MUT,'center',500,0)});
  for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10),x=180+c*80,y=540+r*70,e=inn(a.s-.05+(c+r)*.035,.6),on=i==44,f=io(pr(a.s+.9,.6));
   al(e*(on?1:mix(1,.55,f)),()=>{if(on)glow(x,y,70,UP,.6*f);dot(x,y,17*mix(.7,1,e),'#5a606e');if(on)al(f,()=>dot(x,y,mix(17,24,f),UP))})}},
@@ -47,14 +55,19 @@ const S={
  al(k,()=>{tx('Następny odcinek',540,430,36,MUT,'center',500,0);tx('Jak sprawdzić call',540,540,98,TXT,'center',700,-.035);
  ['Kto trzyma tokeny','Czy da się je sprzedać','Czy autor już kupił'].forEach((s,i)=>rise(b.s+.35+i*.3,()=>{const y=620+i*118;card(190,y,700,98,30);g.beginPath();g.moveTo(232,y+50);g.lineTo(246,y+64);g.lineTo(272,y+36);g.lineWidth=6;g.lineCap=g.lineJoin='round';g.strokeStyle=UP;g.stroke();tx(s,304,y+64,42,TXT,'left',600)}));
  const e=b.s+2.4;rise(e-.4,()=>{rr(330,1050,420,112,56,TXT);tx('Zaobserwuj',540,1122,46,BG,'center',700)})});note('Materiał edukacyjny. To nie porada inwestycyjna.',a.s+.3)}};
-// ostrzezenie przed plansza koncowa
-S[10]=()=>{const a=C.w1;rise(a.s-.1,()=>{at(540,470,1,()=>{g.beginPath();g.moveTo(0,-105);g.lineTo(122,100);g.lineTo(-122,100);g.closePath();g.lineJoin='round';g.lineWidth=12;g.strokeStyle=DN;g.stroke();rr(-7,-38,14,74,7,DN);dot(0,66,9,DN)});glow(540,470,300,DN,.13)});
- rise(a.s+.02,()=>tx('Uważaj',540,770,150,TXT,'center',700,-.04));rise(a.s+(a.e-a.s)*.38,()=>{tx('Większość traderów',540,900,82,MUT,'center',600,-.03);tx('traci',540,1030,130,DN,'center',700,-.035)})};
+// ostrzezenie: wachlarz wynikow, wiekszosc konczy pod kreska
+let FAN;
+S[10]=()=>{const a=C.w1,t=a.s;if(!FAN){const r=rnd(12);FAN=[];for(let i=0;i<30;i++){const up=i%8==5,A=[];let n=0;for(let j=0;j<=60;j++){n=n*.88+(r()-.5)*26;A.push(n*Math.min(1,j/8))}FAN.push({up,A,e:up?-(70+r()*190):70+r()*330,k:.8+r()*.7})}FAN.sort((x,y)=>x.up-y.up)}
+ rise(t-.1,()=>{at(540,270,.62,()=>{g.beginPath();g.moveTo(0,-105);g.lineTo(122,100);g.lineTo(-122,100);g.closePath();g.lineJoin='round';g.lineWidth=14;g.strokeStyle=DN;g.stroke();rr(-8,-38,16,74,8,DN);dot(0,66,10,DN)});tx('Uważaj',540,490,150,TXT,'center',700,-.04)});
+ const p=io(pr(t+.1,2)),X0=70,W=940,Y0=760;al(inn(t,.8),()=>{g.setLineDash([6,14]);g.beginPath();g.moveTo(X0,Y0);g.lineTo(X0+W,Y0);g.lineWidth=2;g.strokeStyle='#ffffff40';g.stroke();g.setLineDash([])});
+ for(const f of FAN){const c=f.up?UP:DN;g.beginPath();let x,y;const n=60*p;for(let j=0;j<=n+1;j++){const q=Math.min(j,n),i=Math.min(59,Math.floor(q));x=X0+q/60*W;y=Y0+f.e*Math.pow(q/60,f.k)+mix(f.A[i],f.A[i+1],q-i);j?g.lineTo(x,y):g.moveTo(x,y)}g.lineWidth=f.up?4:3;g.lineJoin='round';g.strokeStyle=c;al(f.up?.9:.5,()=>g.stroke());al(.9,()=>dot(x,y,f.up?8:6,c))}
+ rise(t+(a.e-t)*.36,()=>{tx('Większość traderów',540,1290,84,TXT,'center',600,-.03);tx('traci',540,1420,130,DN,'center',700,-.035)});note('Materiał edukacyjny. To nie porada inwestycyjna.',t)};
 // stala plansza koncowa kazdego odcinka
-S[9]=()=>{const a=C.i1,t=a.s,p=inn(t-.25,1.1),y=560,R=235;
+S[9]=()=>{const a=C.i1,t=a.s,p=inn(t-.25,1.1),y=440,R=205;
  glow(540,y,430,'#8a93a8',.16*p);al(p,()=>at(540,y,mix(.9,1,p)+.012*Math.sin(T*.9),()=>{g.save();g.beginPath();g.arc(0,0,R,0,7);g.clip();g.imageSmoothingQuality='high';g.drawImage(IMG.profil,-R,-R,2*R,2*R);g.restore();g.beginPath();g.arc(0,0,R+1,0,7);g.lineWidth=3;g.strokeStyle='#ffffff40';g.stroke()}));
  g.beginPath();g.arc(540,y,R+20,-1.571,-1.571+6.283*io(pr(t,1.5)));g.lineWidth=5;g.lineCap='round';g.strokeStyle=UP;g.stroke();
- rise(t+.1,()=>{tx('Dołącz do naszego',540,930,66,MUT,'center',600,-.03);tx('community',540,1035,122,TXT,'center',700,-.04)});
- rise(t+.85,()=>{rr(345,1095,390,100,50,TXT);tx('Link w bio',540,1160,46,BG,'center',700)});
- rise(t+1.4,()=>{tx('lub napisz do',540,1275,38,MUT,'center',500,0);tx('@mrbtcszef',540,1355,72,TXT,'center',700,-.025)});note('Materiał edukacyjny. To nie porada inwestycyjna.',t+.3)};
+ rise(t+.1,()=>{tx('Dołącz do naszego',540,770,62,MUT,'center',600,-.03);tx('community',540,872,118,TXT,'center',700,-.04)});
+ rise(t+.7,()=>{card(215,930,650,136,68);logo('telegram',286,998,92);tx('Publiczny kanał',358,985,32,MUT,'left',500,0);tx('na Telegramie',358,1033,44,TXT,'left',650)});
+ rise(t+1.2,()=>{rr(345,1100,390,96,48,TXT);tx('Link w bio',540,1163,45,BG,'center',700)});
+ rise(t+1.7,()=>{tx('lub napisz do',540,1275,38,MUT,'center',500,0);tx('@mrbtcszef',540,1352,72,TXT,'center',700,-.025)});note('Materiał edukacyjny. To nie porada inwestycyjna.',t+.3)};
 let IMGCFG={};
