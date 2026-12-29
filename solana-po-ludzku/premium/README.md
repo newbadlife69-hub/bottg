@@ -1,7 +1,7 @@
 # Odcinek: calle i memecoiny (styl premium)
 
 Film: `odcinek-01-calle.mp4`. Tekst: `tekst.json`, sceny: `sceny.js`, budowa: `python3 voice.py`, potem `./build.sh`.
-Wymaga: piper-tts, sherpa-onnx, soundfile, ffmpeg, Node + Playwright, font Inter Display oraz katalogu `models/`
+Wymaga: piper-tts, praat-parselmouth, sherpa-onnx, soundfile, ffmpeg, Node + Playwright, font Inter Display oraz katalogu `models/`
 (vits-piper-pl_PL-mc_speech-medium w `v_mc_speech/` i sherpa-onnx-whisper-small z wydań k2-fsa/sherpa-onnx).
 
 ## Prawdziwe screeny

@@ -25,24 +25,23 @@ const S={
  rise(a.s+.15,()=>{const c=chart({V:R1,head:h,x:60,y:540,w:mix(260,890,cl(p*1.6)),h:650,ymax:Math.max(1.5e5,ymx(R1,h)),col:UP});
   const e=inn(a.s+1.2,.7);al(e*(1-cl(p*6)),()=>{tx('Kapitalizacja 100 tys. $',c.hx+36,c.hy-30,34,TXT,'left',600,0)});
   al(inn(b.e-.55,.6),()=>{tx('Szczyt, listopad 2024',c.hx-40,c.hy-34,32,MUT,'right',500,0);const s='×24 400';tx(s,250,960,130,TXT,'left',700,-.04)})});
- note('Wykres poglądowy',a.s)},
+ },
 4(){const a=C.d1;rise(a.s-.1,()=>{tx('Call',540,400,150,TXT,'center',700,-.04);tx('publiczny sygnał kupna tokena',540,470,40,MUT,'center',500,0)});
- const M=[['Nowy token. Wchodzę teraz.',.5],['Adres: 7xKp…pump',1.05],['Będzie ×100, nie śpij',1.6]];M.forEach(([s,d],i)=>rise(a.s+d,()=>{const y=570+i*200;card(110,y,860,164,40);dot(188,y+82,38,'#2b303c');tx('K',188,y+97,42,TXT,'center',600,0);tx('Kanał z sygnałami',252,y+66,30,MUT,'left',500,0);tx(s,252,y+118,44,TXT,'left',600)},70,.9));note('Przykładowe wiadomości',a.s+.6)},
+ const M=[['Nowy token. Wchodzę teraz.',.5],['Adres: 7xKp…pump',1.05],['Będzie ×100, nie śpij',1.6]];M.forEach(([s,d],i)=>rise(a.s+d,()=>{const y=570+i*200;card(110,y,860,164,40);dot(188,y+82,38,'#2b303c');tx('K',188,y+97,42,TXT,'center',600,0);tx('Kanał z sygnałami',252,y+66,30,MUT,'left',500,0);tx(s,252,y+118,44,TXT,'left',600)},70,.9))},
 5(){const a=C.e1,b=C.e2,c=C.e3,has=1,k=io(pr(b.s-.3,.7));
  if(k<1)al(1-k,()=>{if(shot('pnut',a.s-.25,IMGCFG.pnut||{}))return;rise(a.s-.25,()=>{card(90,420,900,620,48);moneta(195,492,45);tx('PNUT dziś',262,506,42,MUT,'left',500,0);tx('0,011 $',150,676,140,TXT,'left',700,-.035);
   [['Kapitalizacja','11,07 mln $',TXT],['Najwyższa cena','2,44 $',TXT],['Od szczytu','−99,5 %',DN]].forEach(([n,v,c],i)=>rise(a.s+.15+i*.14,()=>{const y=780+i*92;g.fillStyle='#ffffff14';g.fillRect(150,y-58,780,2);tx(n,150,y,38,MUT,'left',500,0);tx(v,930,y,42,c,'right',650,-.01)},20,.6))},60)});
  al(k,()=>{const p=io(pr(has?b.s-.1:a.s,has?1.9:b.e-a.s-.3)),h=mix(.16,1,p),v=FULL(h);
   chart({V:FULL,head:h,x:60,y:600,w:mix(300,900,p),h:590,ymax:ATH*1.12,col:DN,area:.2});
   const d=(1-v/ATH)*100,q=io(pr(c.s-.15,.6));al(1-q,()=>{tx('Od szczytu',540,340,36,MUT,'center',500,0);tx((d>99?'ponad 99':'−'+Math.round(d))+' %',540,490,150,DN,'center',700,-.035)});
-  al(q,()=>{tx('100 $ ze szczytu to dziś',540,340,36,MUT,'center',500,0);tx('0,45 $',540,490,170,TXT,'center',700,-.035)})});
- al(k,()=>note('Wykres poglądowy',b.s))},
+  al(q,()=>{tx('100 $ ze szczytu to dziś',540,340,36,MUT,'center',500,0);tx('0,45 $',540,490,170,TXT,'center',700,-.035)})});},
 6(){const a=C.f1;rise(a.s-.1,()=>{tx('mniej niż 1 na 100',540,370,96,TXT,'center',700,-.035);tx('opuszcza platformę startową',540,440,38,MUT,'center',500,0)});
  for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10),x=180+c*80,y=540+r*70,e=inn(a.s-.05+(c+r)*.035,.6),on=i==44,f=io(pr(a.s+.9,.6));
   al(e*(on?1:mix(1,.55,f)),()=>{if(on)glow(x,y,70,UP,.6*f);dot(x,y,17*mix(.7,1,e),'#5a606e');if(on)al(f,()=>dot(x,y,mix(17,24,f),UP))})}},
 7(){const a=C.g1,b=C.g2,p=mix(.12,1,io(pr(a.s+.6,b.e-a.s-.3))),K=[[0,.1],[.22,.13],[.34,.15],[.46,.34],[.6,.86],[.68,.97],[.74,.9],[.84,.36],[1,.12]];
  const V=u=>{let i=K.findIndex(k=>k[0]>u);if(i<0)return K.at(-1)[1];i=Math.max(1,i);const A=K[i-1],B=K[i];return mix(A[1],B[1],io((u-A[0])/(B[0]-A[0])))+.012*Math.sin(u*70)};
  rise(a.s-.1,()=>{tx('Kto zarabia na callu?',540,370,84,TXT,'center',700,-.03);const y=540,h=620,c=chart({V,head:p,x:80,y,w:900,h:h,ymax:1.18,x1:1,col:p>.72?DN:UP,grid:false,area:.18});
- for(const[u,s,col,dx,dy,an]of[[.18,'Autor kupuje',UP,0,-56,'center'],[.4,'Publikuje call',TXT,-24,-60,'right'],[.63,'Ty kupujesz',TXT,-34,6,'right'],[.72,'Autor sprzedaje',DN,34,-20,'left']]){const e=eo(cl((p-u)/.08));if(p>u)al(e,()=>{const X=c.X(u),Y=c.Y(V(u));dot(X,Y,18,BG);dot(X,Y,12,col);tx(s,X+dx,Y+dy,36,col,an,600,0)})}});note('Schemat mechanizmu, nie konkretny token',a.s+.3)},
+ for(const[u,s,col,dx,dy,an]of[[.18,'Autor kupuje',UP,0,-56,'center'],[.4,'Publikuje call',TXT,-24,-60,'right'],[.63,'Ty kupujesz',TXT,-34,6,'right'],[.72,'Autor sprzedaje',DN,34,-20,'left']]){const e=eo(cl((p-u)/.08));if(p>u)al(e,()=>{const X=c.X(u),Y=c.Y(V(u));dot(X,Y,18,BG);dot(X,Y,12,col);tx(s,X+dx,Y+dy,36,col,an,600,0)})}})},
 8(){const a=C.h1,b=C.h2,k=io(pr(b.s-.25,.6));
  al(1-k,()=>rise(a.s-.1,()=>{tx('Tylko tyle, ile możesz',540,600,82,MUT,'center',600,-.03);tx('stracić w całości.',540,710,104,TXT,'center',700,-.035);const p=io(pr(a.s+.6,1.3));rr(190,810,700,10,5,'#ffffff18');if(p<1)rr(190,810,700*(1-p),10,5,DN)}));
  al(k,()=>{tx('Następny odcinek',540,430,36,MUT,'center',500,0);tx('Jak sprawdzić call',540,540,98,TXT,'center',700,-.035);
