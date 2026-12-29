@@ -1,6 +1,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');
 (async()=>{const[,,mode,...a]=process.argv,J=f=>fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):null,tl=J('timeline.json'),cfg=J('screeny/kadry.json')||{},data=J('dane.json');
 const im={};for(const k in cfg)im[k]='data:image/png;base64,'+fs.readFileSync(`screeny/${cfg[k].plik}`).toString('base64');
+for(const[k,f,m]of[['pnutLogo','pnut.png','png'],['solLogo','solana-logo.svg','svg+xml'],['solZnak','solana-znak.svg','svg+xml']])im[k]=`data:image/${m};base64,`+fs.readFileSync('grafika/'+f).toString('base64');
 im.profil='data:image/png;base64,'+fs.readFileSync('grafika/profil.png').toString('base64');
 const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.goto('file://'+__dirname+'/film.html');
 await p.evaluate(([t,i,c,d])=>{IMGCFG=c;return boot(t,i,d)},[tl,im,cfg,data]);
