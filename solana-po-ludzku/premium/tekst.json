@@ -8,8 +8,6 @@
 ["n1", 5, "Najważniejsza jest dobra narracja, czyli temat, o którym zaraz będą mówić wszyscy.", null, 0.25],
 ["n2", 5, "Znajdź ją wcześnie, a możesz szybko na tym zyskać!", null, 0.7],
 ["f1", 6, "Ale mniej niż jeden token na sto w ogóle opuszcza platformę startową.", null, 0.4],
-["g1", 7, "I najważniejsze. Autor sygnału często kupił przed tobą.", null, 0.15],
-["g2", 7, "Twój zakup to jego zysk.", null, 0.4],
 ["h1", 8, "Wchodź tylko za tyle, ile możesz stracić w całości.", null, 0.3],
 ["h2", 8, "Jak sprawdzić taki sygnał, zanim klikniesz? Zaobserwuj, pokażę ci!", null, 0.45],
 ["w1", 10, "Uważaj! Większość traderów traci.", "Uważaj! Większość trejderów traci.", 0.9],

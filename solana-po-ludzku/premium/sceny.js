@@ -17,10 +17,9 @@ function banknot(){const c=document.createElement('canvas');c.width=720;c.height
  q.globalAlpha=1;q.fillStyle='#123D2D';q.beginPath();q.arc(180,83,44,0,7);q.fill();q.strokeStyle='#A9E8C8';q.lineWidth=2.5;q.stroke();q.fillStyle='#D5F7E5';q.textAlign='center';q.textBaseline='middle';q.font=`700 62px ${F}`;q.fillText('$',180,86);q.font=`700 25px ${F}`;for(const[x,y]of[[56,43],[304,43],[56,125],[304,125]])q.fillText('100',x,y);return c}
 function dolary(t0,d){BIL??=banknot();if(!PILE){const r=rnd(77);PILE=[];for(let y=0;y<34;y++)for(let i=0;i<6;i++)PILE.push({x:-20+i*225+(y%2)*100-50+(r()-.5)*90,y:1930-y*60+(r()-.5)*50,a:(r()-.5)*1.1,s:(r()<.5?-1:1)*(2+r()*3),f:.75+r()*.35,w:(r()-.5)*260,o:(y+r()*2.2)/36})}
  for(const p of PILE){const u=(T-t0-p.o*d)/p.f+1;if(u<=0)continue;const q=Math.min(1,u),e=q*q*(2-q)*.999+.001*q,m=1-q;g.save();g.translate(p.x+p.w*m*Math.sin(q*3),mix(-220-p.y*.05,p.y,Math.pow(q,1.35)));g.rotate(p.a+p.s*m*.8);const fl=Math.cos(m*p.s*2.2);g.scale(1,Math.abs(fl)*.92+.08);g.drawImage(BIL,-180,-85,360,170);g.restore()}}
-function deszcz(t0){BIL??=banknot();const r=rnd(31);for(let i=0;i<26;i++){const x=r()*1080,v=620+r()*420,t=T-t0-r()*1.1,a=r()*6,s=(r()-.5)*4,z=.45+r()*.5;if(t<=0)continue;al(.5*z,()=>{g.save();g.translate(x+40*Math.sin(t*2+a),-120+v*t);g.rotate(a+s*t*.5);g.scale(z,z*(Math.abs(Math.cos(t*3+a))*.9+.1));g.drawImage(BIL,-180,-85,360,170);g.restore()})}}
 const S={
 1(){const a=C.a1,h=mix(.03,1,io(pr(.35,2.1))),v=100*R1(h)/LOW;
- deszcz(1.5);al(.75,()=>chart({V:R1,head:h,x:-10,y:640,w:mix(300,900,io(pr(.35,2.1))),h:600,ymax:ymx(R1,h),col:UP,grid:false,area:.32}));
+ al(.75,()=>chart({V:R1,head:h,x:-10,y:640,w:mix(300,900,io(pr(.35,2.1))),h:600,ymax:ymx(R1,h),col:UP,grid:false,area:.32}));
  tx('Wartość wkładu',540,330,36,MUT,'center',500,0);const s=sp(v)+' $';g.font=`700 170px ${F}`;const z=Math.min(1,940/g.measureText(s).width);at(540,490,z,()=>tx(s,0,0,170,TXT,'center',700,-.035));
  rise(C.a1.s+1.75,()=>moneta(540,700,100));note('Wyliczenie teoretyczne',.3)},
 2(){const a=C.b1,b=C.b2,k=io(pr(b.s-.25,.8));
@@ -46,14 +45,10 @@ const S={
 6(){const a=C.f1;rise(a.s-.1,()=>{tx('mniej niż 1 na 100',540,370,96,TXT,'center',700,-.035);tx('opuszcza platformę startową',540,440,38,MUT,'center',500,0)});
  for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10),x=180+c*80,y=540+r*70,e=inn(a.s-.05+(c+r)*.035,.6),on=i==44,f=io(pr(a.s+.9,.6));
   al(e*(on?1:mix(1,.55,f)),()=>{if(on)glow(x,y,70,UP,.6*f);dot(x,y,17*mix(.7,1,e),'#5a606e');if(on)al(f,()=>dot(x,y,mix(17,24,f),UP))})}},
-7(){const a=C.g1,b=C.g2,p=mix(.12,1,io(pr(a.s+.6,b.e-a.s-.3))),K=[[0,.1],[.22,.13],[.34,.15],[.46,.34],[.6,.86],[.68,.97],[.74,.9],[.84,.36],[1,.12]];
- const V=u=>{let i=K.findIndex(k=>k[0]>u);if(i<0)return K.at(-1)[1];i=Math.max(1,i);const A=K[i-1],B=K[i];return mix(A[1],B[1],io((u-A[0])/(B[0]-A[0])))+.012*Math.sin(u*70)};
- rise(a.s-.1,()=>{tx('Kto zarabia na callu?',540,370,84,TXT,'center',700,-.03);const y=540,h=620,c=chart({V,head:p,x:80,y,w:900,h:h,ymax:1.18,x1:1,col:p>.72?DN:UP,grid:false,area:.18});
- for(const[u,s,col,dx,dy,an]of[[.18,'Autor kupuje',UP,0,-56,'center'],[.4,'Publikuje call',TXT,-24,-60,'right'],[.63,'Ty kupujesz',TXT,-34,6,'right'],[.72,'Autor sprzedaje',DN,34,-20,'left']]){const e=eo(cl((p-u)/.08));if(p>u)al(e,()=>{const X=c.X(u),Y=c.Y(V(u));dot(X,Y,18,BG);dot(X,Y,12,col);tx(s,X+dx,Y+dy,36,col,an,600,0)})}})},
 8(){const a=C.h1,b=C.h2,k=io(pr(b.s-.25,.6));
  al(1-k,()=>rise(a.s-.1,()=>{tx('Tylko tyle, ile możesz',540,600,82,MUT,'center',600,-.03);tx('stracić w całości.',540,710,104,TXT,'center',700,-.035);const p=io(pr(a.s+.6,1.3));rr(190,810,700,10,5,'#ffffff18');if(p<1)rr(190,810,700*(1-p),10,5,DN)}));
  al(k,()=>{tx('Następny odcinek',540,430,36,MUT,'center',500,0);tx('Jak sprawdzić call',540,540,98,TXT,'center',700,-.035);
- ['Kto trzyma tokeny','Czy da się je sprzedać','Czy autor już kupił'].forEach((s,i)=>rise(b.s+.35+i*.3,()=>{const y=620+i*118;card(190,y,700,98,30);g.beginPath();g.moveTo(232,y+50);g.lineTo(246,y+64);g.lineTo(272,y+36);g.lineWidth=6;g.lineCap=g.lineJoin='round';g.strokeStyle=UP;g.stroke();tx(s,304,y+64,42,TXT,'left',600)}));
+ ['Kto trzyma tokeny','Czy da się je sprzedać','Ile jest płynności'].forEach((s,i)=>rise(b.s+.35+i*.3,()=>{const y=620+i*118;card(190,y,700,98,30);g.beginPath();g.moveTo(232,y+50);g.lineTo(246,y+64);g.lineTo(272,y+36);g.lineWidth=6;g.lineCap=g.lineJoin='round';g.strokeStyle=UP;g.stroke();tx(s,304,y+64,42,TXT,'left',600)}));
  const e=b.s+2.4;rise(e-.4,()=>{rr(330,1050,420,112,56,TXT);tx('Zaobserwuj',540,1122,46,BG,'center',700)})});note('Materiał edukacyjny. To nie porada inwestycyjna.',a.s+.3)}};
 // ostrzezenie: wachlarz wynikow, wiekszosc konczy pod kreska
 let FAN;
