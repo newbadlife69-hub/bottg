@@ -37,6 +37,7 @@ put(fx,S('e2')-.05,boom(),.5);put(fx,S('b2')-.05,boom(),.25);put(fx,S('g2')-.1,b
 for k in range(62):put(fx,S('f2')+.35+k*.013,tick(1500+k*8),.035,(k%10-5)/8)
 for k in range(3):put(fx,S('h2')+.35+k*.3,tick(1700),.12)
 put(fx,S('h2')+2.1,bell(81),.1)
+put(fx,S('i1')+.85,bell(81),.1);put(fx,S('i1')+1.4,bell(88),.07)
 v,_=sf.read('voice.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N];v/=np.sqrt((v[np.abs(v)>.01]**2).mean())/.13;m=m[:N];fx=fx[:N]
 env=np.convolve(np.abs(v),np.ones(11025)/11025,'same');duck=(1-.45*np.clip(env/.05,0,1))[:,None];f=np.ones(N);f[-SR:]=np.linspace(1,0,SR)
 m/=np.sqrt((m**2).mean());bg=(m*.042*duck+fx*.42)*f[:,None];x=v[:,None]+bg

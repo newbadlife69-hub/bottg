@@ -49,4 +49,11 @@ const S={
  al(k,()=>{tx('Następny odcinek',540,430,36,MUT,'center',500,0);tx('Jak sprawdzić call',540,540,98,TXT,'center',700,-.035);
  ['Kto trzyma tokeny','Czy da się je sprzedać','Czy autor już kupił'].forEach((s,i)=>rise(b.s+.35+i*.3,()=>{const y=620+i*118;card(190,y,700,98,30);g.beginPath();g.moveTo(232,y+50);g.lineTo(246,y+64);g.lineTo(272,y+36);g.lineWidth=6;g.lineCap=g.lineJoin='round';g.strokeStyle=UP;g.stroke();tx(s,304,y+64,42,TXT,'left',600)}));
  const e=b.s+2.4;rise(e-.4,()=>{rr(330,1050,420,112,56,TXT);tx('Zaobserwuj',540,1122,46,BG,'center',700)})});note('Materiał edukacyjny. To nie porada inwestycyjna.',a.s+.3)}};
+// stala plansza koncowa kazdego odcinka
+S[9]=()=>{const a=C.i1,t=a.s,p=inn(t-.25,1.1),y=560,R=235;
+ glow(540,y,430,'#8a93a8',.16*p);al(p,()=>at(540,y,mix(.9,1,p)+.012*Math.sin(T*.9),()=>{g.save();g.beginPath();g.arc(0,0,R,0,7);g.clip();g.imageSmoothingQuality='high';g.drawImage(IMG.profil,-R,-R,2*R,2*R);g.restore();g.beginPath();g.arc(0,0,R+1,0,7);g.lineWidth=3;g.strokeStyle='#ffffff40';g.stroke()}));
+ g.beginPath();g.arc(540,y,R+20,-1.571,-1.571+6.283*io(pr(t,1.5)));g.lineWidth=5;g.lineCap='round';g.strokeStyle=UP;g.stroke();
+ rise(t+.1,()=>{tx('Dołącz do naszego',540,930,66,MUT,'center',600,-.03);tx('community',540,1035,122,TXT,'center',700,-.04)});
+ rise(t+.85,()=>{rr(345,1095,390,100,50,TXT);tx('Link w bio',540,1160,46,BG,'center',700)});
+ rise(t+1.4,()=>{tx('lub napisz do',540,1275,38,MUT,'center',500,0);tx('@mrbtcszef',540,1355,72,TXT,'center',700,-.025)});note('Materiał edukacyjny. To nie porada inwestycyjna.',t+.3)};
 let IMGCFG={};
