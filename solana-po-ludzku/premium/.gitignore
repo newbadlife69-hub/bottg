@@ -1,0 +1,9 @@
+models
+shots
+mix.wav
+raw.wav
+b.log
+seg*
+screeny/*.png
+screeny.js
+__pycache__

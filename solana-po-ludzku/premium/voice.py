@@ -1,0 +1,31 @@
+# Lektor: piper, glos mc_speech (CC0, nagrania polskiego lektora) + kontrola zrozumialosci przez Whisper
+import warnings;warnings.filterwarnings('ignore')
+from piper import PiperVoice,SynthesisConfig
+import sherpa_onnx as s,numpy as np,soundfile as sf,json,re,difflib,subprocess
+from concurrent.futures import ThreadPoolExecutor
+L=json.load(open('tekst.json'));V=PiperVoice.load('models/v_mc_speech/vits-piper-pl_PL-mc_speech-medium/pl_PL-mc_speech-medium.onnx');SR=44100
+W='models/sherpa-onnx-whisper-small/small-'
+R=[s.OfflineRecognizer.from_whisper(encoder=W+'encoder.int8.onnx',decoder=W+'decoder.int8.onnx',tokens=W+'tokens.txt',language='pl',num_threads=1) for _ in range(3)]
+n=lambda x:re.sub(r'\W','',x.lower())
+def hear(r,x):
+    st=r.create_stream();st.set_option('max_tokens_per_second','25');st.accept_waveform(22050,np.concatenate([np.zeros(4000,'float32'),x,np.zeros(6000,'float32')]));r.decode_stream(st);return st.result.text
+def trim(x):
+    e=np.convolve(np.abs(x),np.ones(220)/220,'same');k=np.where(e>.006)[0];return x[max(0,k[0]-400):k[-1]+900]
+def one(a):
+    k,(id,sc,cap,sp,gap)=a;T=sp or cap;best=None;r=R[k%3]
+    for i in range(3):
+        x=trim(np.concatenate([c.audio_float_array for c in V.synthesize(T,SynthesisConfig(length_scale=.93,noise_scale=.6,noise_w_scale=.7))]).astype('float32'))
+        h=hear(r,x);q=difflib.SequenceMatcher(None,n(h),n(cap)).ratio()
+        if best is None or q>best[0]:best=(q,x,h)
+        if q>.98:break
+    return best
+def lane(j):return [(k,one((k,L[k]))) for k in range(j,len(L),3)]
+with ThreadPoolExecutor(3) as ex:res=dict(sum(ex.map(lane,range(3)),[]))
+pos=.1;buf=[np.zeros(int(.1*22050),'float32')];out=[]
+for k,(id,sc,cap,sp,gap) in enumerate(L):
+    q,x,h=res[k];x=x*(.12/np.sqrt((x**2).mean()));d=len(x)/22050;print(f"{id} {q:.2f} {d:.2f}s | {h}")
+    out.append(dict(id=id,scene=sc,cap=cap,s=round(pos,3),e=round(pos+d,3)));g=int(gap*22050);buf+=[x,np.zeros(g,'float32')];pos+=d+g/22050
+sf.write('raw.wav',np.concatenate(buf),22050)
+# delikatna obrobka: cieplo, obecnosc, kompresja
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw.wav','-af','highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2','-ar',str(SR),'voice.wav'],check=True)
+json.dump(dict(dur=round(pos,3),items=out),open('timeline.json','w'),ensure_ascii=False);print('TOTAL',round(pos,2))

@@ -1,0 +1,19 @@
+[
+["a1",1,"Jeden klik. I portfel jest pusty.",null,0.18],
+["a2",1,"Oto trzy sztuczki oszustów.",null,0.25],
+["b1",2,"Numer jeden: darmowe tokeny.",null,0.12],
+["b2",2,"Klikasz „odbierz” i podpisujesz transakcję.","Klikasz odbierz i podpisujesz transakcję.",0.12],
+["b3",2,"Tyle że to zgoda na zabranie twoich środków.",null,0.28],
+["c1",3,"Numer dwa: fałszywa pomoc.",null,0.12],
+["c2",3,"Ktoś prosi o twoje słowa odzyskiwania.",null,0.12],
+["c3",3,"Kto je zna, ten ma cały portfel.",null,0.28],
+["d1",4,"Numer trzy: podrobiony adres.",null,0.12],
+["d2",4,"Oszust wysyła ci grosze z adresu podobnego do adresu znajomego.",null,0.12],
+["d3",4,"Kopiujesz go z historii i płacisz złodziejowi.",null,0.28],
+["e1",5,"Jak się bronić?",null,0.12],
+["e2",5,"Słów odzyskiwania nie podawaj nikomu. Nigdy.",null,0.15],
+["e3",5,"Nie rozumiesz, co podpisujesz? Odrzuć.",null,0.15],
+["e4",5,"A do nowych stron miej osobny, prawie pusty portfel.",null,0.3],
+["f1",6,"Wyślij to komuś, kto ma krypto.",null,0.12],
+["f2",6,"I obserwuj. Następny odcinek: memecoiny.","I obserwuj. Następny odcinek: mimkojny.",1.0]
+]

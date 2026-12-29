@@ -1,6 +1,7 @@
 # Muzyka i efekty generowane od zera (bez praw osob trzecich) + miks z lektorem
-import numpy as np,soundfile as sf,json
-SR=44100;tl=json.load(open('timeline.json'));N=int(tl['dur']*SR);C={i['id']:i for i in tl['items']};rng=np.random.default_rng(1)
+import numpy as np,soundfile as sf,json,os
+EP=os.environ.get('EP','01')
+SR=44100;tl=json.load(open(f'timeline-{EP}.json'));N=int(tl['dur']*SR);C={i['id']:i for i in tl['items']};rng=np.random.default_rng(1)
 m=np.zeros(N+SR*3);fx=np.zeros(N+SR*3)
 def put(b,t,x,g=1.):
     k=int(max(t,0)*SR)
@@ -29,13 +30,8 @@ for i in tl['items']:
         seen.add(i['scene'])
         if i['scene']>1:put(fx,i['s']-.35,whoosh(),.5)
 s=lambda k:C[k]['s']
-a=C['a1'];put(fx,s('a1')+(a['e']-a['s'])*.72,pop(700),.4)
-for t in(s('a2')+1.35,s('e1')+1.55,s('i2')+.95,s('f2')+(C['f2']['e']-s('f2'))*.5,s('g2')+1.65):put(fx,t,ding(),.17)
-for t in(s('b1')+.75,s('b2'),s('c1')+1.15,s('d1')+.35,s('e1')+.62,s('g2')+.55,s('i1')+.7):put(fx,t,pop(),.32)
-put(fx,s('e1')+.9,whoosh(.6),.35)
-for k in range(8):put(fx,s('e2')+.05+k*.15,pop(380+k*45),.2);put(fx,s('f1')+.45+k*.2,pop(480+k*50),.17)
-put(fx,s('h1')-.05,thud(),.4);put(fx,s('h2')+.75,thud(),.28)
-v,_=sf.read('voice.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N];m=m[:N];fx=fx[:N]
+exec(open(f'efekty-{EP}.py').read())
+v,_=sf.read(f'voice-{EP}.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N];m=m[:N];fx=fx[:N]
 env=np.convolve(np.abs(v),np.ones(8820)/8820,'same');duck=1-.55*np.clip(env/.05,0,1)
 f=np.ones(N);f[-int(.7*SR):]=np.linspace(1,0,int(.7*SR))
 x=v*1.6+(m*.55*duck+fx*.5)*f
